@@ -9,7 +9,7 @@ export default function Locations() {
   return <><h1 className="text-xl font-semibold">Location Intelligence</h1><NeedsCase>{(id) => <LocationsFor invId={id} />}</NeedsCase></>;
 }
 
-function FitBounds({ pts }: { pts: LocationObs[] }) {
+export function FitBounds({ pts }: { pts: LocationObs[] }) {
   const map = useMap();
   const key = pts.length ? `${pts[0].id}:${pts.length}` : "";
   useEffect(() => {
@@ -44,14 +44,14 @@ function LocationsFor({ invId }: { invId: string }) {
           <MapContainer center={[20, 0]} zoom={2} className="h-full w-full">
             <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
             <FitBounds pts={pts} />
-            {sessionId && pts.length > 1 && <Polyline positions={pts.map((p) => [p.latitude, p.longitude] as [number, number])} pathOptions={{ color: "#2843d0", weight: 1.5, opacity: 0.6 }} />}
+            {sessionId && pts.length > 1 && <Polyline positions={pts.map((p) => [p.latitude, p.longitude] as [number, number])} pathOptions={{ color: "#2bdcc8", weight: 1.5, opacity: 0.6 }} />}
             {pts.map((p) => (
               <Circle key={`c${p.id}`} center={[p.latitude, p.longitude]} radius={p.accuracy}
-                pathOptions={{ color: p === latest ? "#2843d0" : "#8b8f97", weight: 1, fillOpacity: p === latest ? 0.15 : 0.05 }} />
+                pathOptions={{ color: p === latest ? "#2bdcc8" : "#5e7376", weight: 1, fillOpacity: p === latest ? 0.15 : 0.05 }} />
             ))}
             {pts.map((p) => (
               <CircleMarker key={p.id} center={[p.latitude, p.longitude]} radius={p === latest ? 6 : 3}
-                pathOptions={{ color: p === latest ? "#2843d0" : "#686d77", fillOpacity: 1 }}>
+                pathOptions={{ color: p === latest ? "#2bdcc8" : "#84999c", fillOpacity: 1 }}>
                 <Popup>
                   <div className="text-xs">
                     <b>{refOf(p.session_id)}</b><br />

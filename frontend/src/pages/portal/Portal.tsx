@@ -151,7 +151,7 @@ export default function Portal() {
     <Shell>
       <section className={box}>
         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-400">Investigation</p>
-        <h2 className="mt-1 font-serif text-[28px] font-medium leading-tight text-slate-50">{info.investigation_title}</h2>
+        <h2 className="mt-1 text-[28px] font-medium tracking-tight leading-tight text-slate-50">{info.investigation_title}</h2>
         <p className="mt-1 font-mono text-[11px] text-slate-500">Ref {info.investigation_reference} · link expires {new Date(info.expires_at).toLocaleString()}</p>
         <dl className="mt-3 space-y-2 text-sm">
           <Fact k="Purpose" v={info.investigation_purpose} />
@@ -173,7 +173,7 @@ export default function Portal() {
           <h3 className="mb-4 flex items-baseline justify-between font-semibold text-slate-50">Your consent <span className="font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-slate-500">v{info.consent_version}</span></h3>
           {info.requested_capabilities.map((c) => (
             <label key={c} className="mb-2 flex cursor-pointer items-start gap-3 rounded border border-slate-800 p-3 text-sm transition-colors hover:border-slate-600 has-[:checked]:border-cyan-400/50 has-[:checked]:bg-cyan-400/5">
-              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2843d0]" checked={!!choices[c]} onChange={(e) => setChoices({ ...choices, [c]: e.target.checked })} />
+              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2bdcc8]" checked={!!choices[c]} onChange={(e) => setChoices({ ...choices, [c]: e.target.checked })} />
               <span><b className="font-medium text-slate-100">{LABELS[c].title}</b><br /><span className="text-slate-400">{LABELS[c].what}</span></span>
             </label>
           ))}
@@ -203,7 +203,7 @@ export default function Portal() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen text-slate-100">
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur"><span className="font-serif text-lg font-medium text-slate-50">Anchor</span><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">Participant portal</span></header>
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur"><span className="text-[15px] font-semibold tracking-[0.28em] text-slate-50">ANCHOR</span><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">Participant portal</span></header>
       <main className="mx-auto max-w-2xl space-y-4 px-4 py-6">{children}</main>
     </div>
   );

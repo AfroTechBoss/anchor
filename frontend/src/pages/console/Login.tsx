@@ -26,9 +26,9 @@ export default function Login() {
   };
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.15fr_1fr]">
-      <section className="relative hidden flex-col justify-between overflow-hidden border-r border-slate-800 px-14 py-12 lg:flex">
-        <div className="pointer-events-none absolute -left-48 -top-48 h-[520px] w-[520px] rounded-full bg-cyan-400/10 blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(to_right,rgb(18_20_24/0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgb(18_20_24/0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_75%)]" />
+      <section className="relative hidden flex-col justify-between overflow-hidden px-14 py-12 lg:flex">
+        <div className="pointer-events-none absolute -left-48 -top-48 h-[520px] w-[520px] rounded-full bg-cyan-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(to_right,rgb(43_220_200/0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgb(43_220_200/0.07)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_75%)]" />
 
         <div className="relative flex items-baseline gap-3">
           <span className="text-[15px] font-semibold tracking-[0.32em] text-slate-50">ANCHOR</span>
@@ -38,7 +38,7 @@ export default function Login() {
         <div className="relative grid gap-12 xl:grid-cols-[1fr_300px] xl:items-end">
           <div className="max-w-lg">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-400">Digital intelligence &amp; forensics</p>
-            <h1 className="mt-5 font-serif text-[60px] font-medium leading-[1.02] tracking-[-0.02em] text-slate-50">
+            <h1 className="mt-5 text-[56px] font-light leading-[1.04] tracking-[-0.03em] text-slate-50">
               Evidence you can <span className="text-cyan-300">stand behind.</span>
             </h1>
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-slate-400">
@@ -46,7 +46,7 @@ export default function Login() {
             </p>
           </div>
 
-          <div aria-hidden className="rounded-lg border border-slate-800 bg-slate-900 p-4 shadow-[0_1px_0_rgb(18_20_24/0.04),0_12px_32px_-12px_rgb(18_20_24/0.18)]">
+          <div aria-hidden className="glass rounded-2xl p-5">
             <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
               <span className="text-slate-500">Custody chain</span>
               <span className="flex items-center gap-1.5 text-cyan-300"><span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />Intact</span>
@@ -66,7 +66,7 @@ export default function Login() {
           </div>
         </div>
 
-        <dl className="relative grid grid-cols-3 gap-6 border-t border-slate-800 pt-6 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <dl className="relative grid grid-cols-3 gap-6 border-t border-white/[0.06] pt-6 font-mono text-[10px] uppercase tracking-[0.16em]">
           {[["Consent", "Per capability"], ["Integrity", "SHA-256"], ["Audit", "Append-only"]].map(([k, v]) => (
             <div key={k}><dt className="text-slate-500">{k}</dt><dd className="mt-1.5 text-slate-200">{v}</dd></div>
           ))}
@@ -74,7 +74,7 @@ export default function Login() {
       </section>
 
       <section className="relative grid place-items-center p-6">
-        <div className="w-full max-w-sm">
+        <div className="glass w-full max-w-sm rounded-2xl p-8">
           <p className="mb-10 text-[15px] font-semibold tracking-[0.32em] text-slate-50 lg:hidden">ANCHOR</p>
           <form onSubmit={submit} className="space-y-5">
             <div className="mb-8">
@@ -91,7 +91,7 @@ export default function Login() {
               {busy ? "Signing in…" : <span className="inline-flex items-center gap-2">Sign in <span className="transition-transform group-hover:translate-x-0.5">→</span></span>}
             </Button>
           </form>
-          <p className="mt-10 border-t border-slate-800 pt-5 text-xs leading-relaxed text-slate-500">
+          <p className="mt-8 border-t border-white/[0.06] pt-5 text-xs leading-relaxed text-slate-500">
             Participant? Open the secure link your investigator sent you. You don't need an account.
           </p>
         </div>
