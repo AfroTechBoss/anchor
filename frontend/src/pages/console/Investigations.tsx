@@ -74,6 +74,9 @@ function Detail({ inv, canWrite, onChange }: { inv: Investigation; canWrite: boo
   const assignments = useFetch<Assignment[]>(`/investigations/${inv.id}/assignments`);
   const users = useFetch<User[]>(canWrite ? "/users" : null);
   const [pick, setPick] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [basis, setBasis] = useState("");
+  const editable = !["completed", "archived"].includes(inv.status);
   useLiveInvestigation(inv.id, (t) => { if (t.startsWith("investigation.")) onChange(); });
 
   const run = async (fn: () => Promise<unknown>) => {
@@ -95,8 +98,19 @@ function Detail({ inv, canWrite, onChange }: { inv: Investigation; canWrite: boo
         </dl>
         <div className="mt-4 space-y-2 text-sm">
           <div><div className="text-xs text-slate-500">Purpose</div><p className="whitespace-pre-wrap">{inv.description || "—"}</p></div>
-          <div><div className="text-xs text-slate-500">Authorization basis</div>
-            <p className="whitespace-pre-wrap">{inv.authorization_basis || <span className="text-amber-300">Not recorded — required before activation.</span>}</p></div>
+          <div><div className="flex items-center gap-2 text-xs text-slate-500">Authorization basis
+              {canWrite && editable && !editing && <button className="text-cyan-400 hover:underline" onClick={() => { setBasis(inv.authorization_basis ?? ""); setEditing(true); }}>{inv.authorization_basis ? "Edit" : "Add"}</button>}</div>
+            {editing ? (
+              <div className="mt-1 space-y-2">
+                <Textarea rows={3} value={basis} onChange={(e) => setBasis(e.target.value)} placeholder="e.g. Warrant no., signed engagement letter, legal authority" />
+                <div className="flex gap-2">
+                  <Button disabled={!basis.trim()} onClick={() => run(async () => { await api.patch(`/investigations/${inv.id}`, { authorization_basis: basis.trim() }); setEditing(false); })}>Save</Button>
+                  <Button variant="ghost" onClick={() => setEditing(false)}>Cancel</Button>
+                </div>
+              </div>
+            ) : (
+              <p className="whitespace-pre-wrap">{inv.authorization_basis || <span className="text-amber-300">Not recorded — required before activation.</span>}</p>
+            )}</div>
         </div>
         {canWrite && (
           <div className="mt-4 flex flex-wrap items-end gap-2 border-t border-slate-800 pt-4">

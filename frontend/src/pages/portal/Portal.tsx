@@ -21,11 +21,11 @@ function readToken(sessionId: string): string | null {
   return sessionStorage.getItem(key);
 }
 
-const box = "rounded-lg border border-slate-700 bg-slate-900/70 p-4";
-const btn = "rounded px-3 py-1.5 text-sm font-medium disabled:opacity-40";
-const primary = `${btn} bg-cyan-600 text-white hover:bg-cyan-500`;
-const ghost = `${btn} border border-slate-600 text-slate-200 hover:bg-slate-800`;
-const danger = `${btn} bg-red-700 text-white hover:bg-red-600`;
+const box = "rounded-md border border-slate-800 bg-slate-900/80 p-5";
+const btn = "min-h-11 rounded px-4 py-2.5 text-sm font-medium transition-colors disabled:opacity-40";
+const primary = `${btn} bg-cyan-400 text-slate-950 hover:bg-cyan-300`;
+const ghost = `${btn} border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800`;
+const danger = `${btn} border border-rose-500/40 bg-rose-500/15 text-rose-100 hover:bg-rose-500/25`;
 
 export default function Portal() {
   const { sessionId = "" } = useParams();
@@ -150,8 +150,9 @@ export default function Portal() {
   return (
     <Shell>
       <section className={box}>
-        <h2 className="text-lg font-semibold text-cyan-300">{info.investigation_title}</h2>
-        <p className="text-xs text-slate-400">Reference {info.investigation_reference} · link expires {new Date(info.expires_at).toLocaleString()}</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-400">Investigation</p>
+        <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-50">{info.investigation_title}</h2>
+        <p className="mt-1 font-mono text-[11px] text-slate-500">Ref {info.investigation_reference} · link expires {new Date(info.expires_at).toLocaleString()}</p>
         <dl className="mt-3 space-y-2 text-sm">
           <Fact k="Purpose" v={info.investigation_purpose} />
           <Fact k="Operator" v={info.operator_name} />
@@ -169,14 +170,14 @@ export default function Portal() {
         <section className={box}><p className="text-amber-300">{ended}</p></section>
       ) : authorized.size === 0 ? (
         <section className={box}>
-          <h3 className="mb-2 font-semibold">Consent (version {info.consent_version})</h3>
+          <h3 className="mb-4 flex items-baseline justify-between font-semibold text-slate-50">Your consent <span className="font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-slate-500">v{info.consent_version}</span></h3>
           {info.requested_capabilities.map((c) => (
-            <label key={c} className="mb-3 flex items-start gap-3 text-sm">
-              <input type="checkbox" className="mt-1" checked={!!choices[c]} onChange={(e) => setChoices({ ...choices, [c]: e.target.checked })} />
-              <span><b>{LABELS[c].title}</b><br /><span className="text-slate-400">{LABELS[c].what}</span></span>
+            <label key={c} className="mb-2 flex cursor-pointer items-start gap-3 rounded border border-slate-800 p-3 text-sm transition-colors hover:border-slate-600 has-[:checked]:border-cyan-400/50 has-[:checked]:bg-cyan-400/5">
+              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#b3e635]" checked={!!choices[c]} onChange={(e) => setChoices({ ...choices, [c]: e.target.checked })} />
+              <span><b className="font-medium text-slate-100">{LABELS[c].title}</b><br /><span className="text-slate-400">{LABELS[c].what}</span></span>
             </label>
           ))}
-          <div className="flex gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             <button className={primary} disabled={busy} onClick={submitConsent}>Save my choices</button>
             <button className={ghost} onClick={endSession}>Decline and end</button>
           </div>
@@ -201,21 +202,21 @@ export default function Portal() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="border-b border-slate-800 px-4 py-3 font-semibold tracking-wide text-cyan-400">ANCHOR · Participant portal</header>
-      <main className="mx-auto max-w-2xl space-y-4 p-4">{children}</main>
+    <div className="min-h-screen text-slate-100">
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur"><span className="text-sm font-semibold tracking-[0.2em] text-slate-50">ANCHOR</span><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">Participant portal</span></header>
+      <main className="mx-auto max-w-2xl space-y-4 px-4 py-6">{children}</main>
     </div>
   );
 }
 
 function Fact({ k, v }: { k: string; v: string | null }) {
-  return <div><dt className="text-slate-400">{k}</dt><dd>{v || "Not provided"}</dd></div>;
+  return <div><dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">{k}</dt><dd>{v || "Not provided"}</dd></div>;
 }
 
 function Header({ title, on, onWithdraw }: { title: string; on: boolean; onWithdraw: () => void }) {
   return (
-    <div className="mb-2 flex items-center justify-between">
-      <h3 className="font-semibold">{title} {on && <span className="ml-2 text-xs text-red-400">● active</span>}</h3>
+    <div className="mb-3 flex items-center justify-between gap-3">
+      <h3 className="font-semibold text-slate-50">{title} {on && <span className="ml-2 font-mono text-[10px] uppercase tracking-wider text-rose-400">● active</span>}</h3>
       <button className={ghost} onClick={onWithdraw}>Withdraw</button>
     </div>
   );
@@ -423,7 +424,7 @@ function CameraPanel({ client, sessionId, interval, onWithdraw }: PanelProps & {
     <section className={box}>
       <Header title="Camera" on={!!stream} onWithdraw={() => { close(); onWithdraw(); }} />
       <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
-        <select className="rounded bg-slate-800 px-2 py-1" value={facing} disabled={!!stream} onChange={(e) => setFacing(e.target.value as "user" | "environment")}>
+        <select className="min-h-11 rounded border border-slate-700 bg-slate-950 px-3 py-2" value={facing} disabled={!!stream} onChange={(e) => setFacing(e.target.value as "user" | "environment")}>
           <option value="environment">Rear camera</option>
           <option value="user">Front camera</option>
         </select>

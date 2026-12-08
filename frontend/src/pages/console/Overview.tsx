@@ -26,10 +26,10 @@ export default function Overview() {
           <div className="h-64">
             <ResponsiveContainer>
               <BarChart data={byType} layout="vertical" margin={{ left: 20 }}>
-                <XAxis type="number" stroke="#64748b" fontSize={11} allowDecimals={false} />
-                <YAxis type="category" dataKey="name" stroke="#64748b" fontSize={11} width={90} />
-                <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #334155" }} />
-                <Bar dataKey="count" fill="#22d3ee" radius={[0, 4, 4, 0]} />
+                <XAxis type="number" stroke="#5f6864" fontSize={11} allowDecimals={false} />
+                <YAxis type="category" dataKey="name" stroke="#5f6864" fontSize={11} width={90} />
+                <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)", stroke: "#2f3633" }} contentStyle={{ background: "#151a18", border: "1px solid #2f3633", borderRadius: 4, fontSize: 12 }} itemStyle={{ color: "#cdd3d0" }} labelStyle={{ color: "#838c88" }} />
+                <Bar dataKey="count" fill="#b3e635" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

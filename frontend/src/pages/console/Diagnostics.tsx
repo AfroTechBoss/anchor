@@ -42,11 +42,11 @@ function DiagFor({ invId }: { invId: string }) {
         <div className="h-56">
           <ResponsiveContainer>
             <LineChart data={chart}>
-              <CartesianGrid stroke="#1e293b" />
-              <XAxis dataKey="t" stroke="#64748b" fontSize={10} />
-              <YAxis stroke="#64748b" fontSize={10} unit="ms" />
-              <Tooltip contentStyle={{ background: "#0f172a", border: "1px solid #334155" }} />
-              <Line type="monotone" dataKey="ms" stroke="#22d3ee" dot={false} strokeWidth={1.5} />
+              <CartesianGrid stroke="#202624" />
+              <XAxis dataKey="t" stroke="#5f6864" fontSize={10} />
+              <YAxis stroke="#5f6864" fontSize={10} unit="ms" />
+              <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)", stroke: "#2f3633" }} contentStyle={{ background: "#151a18", border: "1px solid #2f3633", borderRadius: 4, fontSize: 12 }} itemStyle={{ color: "#cdd3d0" }} labelStyle={{ color: "#838c88" }} />
+              <Line type="monotone" dataKey="ms" stroke="#b3e635" dot={false} strokeWidth={1.5} />
             </LineChart>
           </ResponsiveContainer>
         </div>
