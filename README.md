@@ -13,19 +13,31 @@ Anchor is **not** a covert surveillance tool, RAT or browser exploitation framew
 
 | Layer | Tech |
 |---|---|
-| Backend | FastAPI, SQLAlchemy 2, Alembic, PostgreSQL (Neon), Argon2id, PyJWT |
+| Backend | FastAPI, SQLAlchemy 2, Alembic, PostgreSQL (local or Neon), Argon2id, PyJWT |
 | Frontend | React + TypeScript (Vite), Tailwind, React Router, Axios, Leaflet, Recharts |
 | Live updates | WebSocket at `/api/v1/ws` |
 | HTTPS testing | ngrok (see [docs/NGROK.md](docs/NGROK.md)) |
 
 ## Quick start (Windows / PowerShell)
 
-1. Database (Neon): create a project at neon.tech, then copy its connection string
-   (Connect > Connection string) into `DATABASE_URL` in `backend/.env` in step 2.
-   Keep `?sslmode=require`. Use a development branch, not production data.
+1. Database: pick one. The app behaves the same either way; `DATABASE_URL` in
+   `backend/.env` (step 2) is the only switch.
 
-   Prefer a local database instead? Set `POSTGRES_PASSWORD` in a root `.env`, run
-   `docker compose up -d db`, and use the commented Docker URL in `.env.example`.
+   | | Option A: Local PostgreSQL | Option B: Neon |
+   |---|---|---|
+   | Where data lives | This machine only | Neon's hosted Postgres |
+   | Setup | Docker (`docker compose up -d db`) or a native Postgres install | Create a project at neon.tech |
+   | Works offline | Yes | No |
+   | `DATABASE_URL` | `postgresql://anchor_user:PASSWORD@localhost:5432/anchor_db` | Neon's connection string, keeping `?sslmode=require` |
+
+   - **Local with Docker:** put `POSTGRES_PASSWORD=...` in a root `.env`, run
+     `docker compose up -d db` (bound to 127.0.0.1 only), and use the same password in `DATABASE_URL`.
+   - **Local without Docker:** create a database and user in your own Postgres and point `DATABASE_URL` at it.
+   - **Neon:** paste the connection string from Connect > Connection string. Use a development
+     branch, not production data.
+
+   You can switch later by changing `DATABASE_URL` and running `alembic upgrade head` against
+   the new database. Existing data is not copied automatically.
 
 2. Backend:
 
@@ -33,7 +45,7 @@ Anchor is **not** a covert surveillance tool, RAT or browser exploitation framew
 cd backend
 python -m venv venv
 venv\Scripts\pip install -r requirements.txt
-Copy-Item .env.example .env   # then set DATABASE_URL (Neon) and JWT_SECRET
+Copy-Item .env.example .env   # then set DATABASE_URL (local or Neon) and JWT_SECRET
 venv\Scripts\alembic upgrade head
 venv\Scripts\python -m app.cli create-admin --email you@example.org --name "Your Name"
 venv\Scripts\uvicorn app.main:app --reload --port 8000
