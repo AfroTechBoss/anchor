@@ -1,0 +1,21 @@
+# Development database. The port is bound to 127.0.0.1 only so it is never reachable
+# from the network or through a tunnel. Set POSTGRES_PASSWORD in a root .env file.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: anchor_db
+      POSTGRES_USER: anchor_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - anchor_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anchor_user -d anchor_db"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  anchor_pg:
