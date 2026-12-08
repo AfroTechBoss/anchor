@@ -151,7 +151,7 @@ export default function Portal() {
     <Shell>
       <section className={box}>
         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-400">Investigation</p>
-        <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-50">{info.investigation_title}</h2>
+        <h2 className="mt-1 font-serif text-[28px] font-medium leading-tight text-slate-50">{info.investigation_title}</h2>
         <p className="mt-1 font-mono text-[11px] text-slate-500">Ref {info.investigation_reference} · link expires {new Date(info.expires_at).toLocaleString()}</p>
         <dl className="mt-3 space-y-2 text-sm">
           <Fact k="Purpose" v={info.investigation_purpose} />
@@ -203,7 +203,7 @@ export default function Portal() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen text-slate-100">
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur"><span className="text-sm font-semibold tracking-[0.2em] text-slate-50">ANCHOR</span><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">Participant portal</span></header>
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-slate-950/90 px-4 py-3 backdrop-blur"><span className="font-serif text-lg font-medium text-slate-50">Anchor</span><span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">Participant portal</span></header>
       <main className="mx-auto max-w-2xl space-y-4 px-4 py-6">{children}</main>
     </div>
   );
