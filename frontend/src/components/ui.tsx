@@ -77,8 +77,8 @@ export const Td = ({ children, mono }: { children: ReactNode; mono?: boolean }) 
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   return (
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-md border border-slate-700 bg-slate-900 p-6 shadow-2xl shadow-black/60" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-50/30 p-4 backdrop-blur-[2px]" onClick={onClose}>
+      <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-md border border-slate-700 bg-slate-900 p-6 shadow-2xl shadow-slate-50/20" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-semibold tracking-tight text-slate-50">{title}</h3>
           <Button variant="ghost" onClick={onClose}>Close</Button>

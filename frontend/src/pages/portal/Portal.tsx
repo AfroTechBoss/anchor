@@ -173,7 +173,7 @@ export default function Portal() {
           <h3 className="mb-4 flex items-baseline justify-between font-semibold text-slate-50">Your consent <span className="font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-slate-500">v{info.consent_version}</span></h3>
           {info.requested_capabilities.map((c) => (
             <label key={c} className="mb-2 flex cursor-pointer items-start gap-3 rounded border border-slate-800 p-3 text-sm transition-colors hover:border-slate-600 has-[:checked]:border-cyan-400/50 has-[:checked]:bg-cyan-400/5">
-              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#b3e635]" checked={!!choices[c]} onChange={(e) => setChoices({ ...choices, [c]: e.target.checked })} />
+              <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2843d0]" checked={!!choices[c]} onChange={(e) => setChoices({ ...choices, [c]: e.target.checked })} />
               <span><b className="font-medium text-slate-100">{LABELS[c].title}</b><br /><span className="text-slate-400">{LABELS[c].what}</span></span>
             </label>
           ))}

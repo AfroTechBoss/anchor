@@ -25,11 +25,8 @@ export default function Layout() {
     <div className="flex min-h-screen">
       <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-950/95">
         <div className="flex items-center gap-3 border-b border-slate-800 px-5 py-5">
-          <span className="grid h-9 w-9 place-items-center rounded border border-cyan-400/40 bg-cyan-400/10 text-cyan-300">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="5" r="2.2" /><path d="M12 7.2V21M5 12H3a9 9 0 0 0 18 0h-2M8 10h8" /></svg>
-          </span>
           <div>
-            <div className="text-[15px] font-semibold tracking-[0.2em] text-slate-50">ANCHOR</div>
+            <div className="font-serif text-[22px] font-medium tracking-[0.02em] text-slate-50">Anchor</div>
             <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-500">Investigator console</div>
           </div>
         </div>
