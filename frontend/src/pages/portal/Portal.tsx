@@ -13,7 +13,7 @@ const LABELS: Record<Capability, { title: string; what: string }> = {
 
 function readToken(sessionId: string): string | null {
   const key = `anchor.portal.${sessionId}`;
-  const m = location.hash.match(/t=([^&]+)/);
+  const m = location.hash.match(/t=([^&#]+)/);
   if (m) {
     sessionStorage.setItem(key, decodeURIComponent(m[1]));
     history.replaceState(null, "", location.pathname); // remove the token from the address bar

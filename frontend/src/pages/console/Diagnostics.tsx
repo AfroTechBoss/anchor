@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { NeedsCase } from "../../components/Layout";
 import { Badge, Card, Empty, ErrorBox, Select, Stat, Table, Td } from "../../components/ui";
-import { fmt, useFetch, useLiveInvestigation } from "../../lib/hooks";
+import { fmt, useFetch } from "../../lib/hooks";
 import type { Diagnostic, Session } from "../../lib/types";
 
 export default function Diagnostics() {
@@ -17,9 +17,8 @@ export default function Diagnostics() {
 
 function DiagFor({ invId }: { invId: string }) {
   const [sessionId, setSessionId] = useState("");
-  const sessions = useFetch<Session[]>(`/investigations/${invId}/sessions`);
-  const list = useFetch<Diagnostic[]>(`/investigations/${invId}/diagnostics`, sessionId ? { session_id: sessionId } : undefined);
-  useLiveInvestigation(invId, (t) => { if (t === "diagnostics.received") list.reload(); });
+  const sessions = useFetch<Session[]>(`/investigations/${invId}/sessions`, undefined, { live: ["session.", "consent."] });
+  const list = useFetch<Diagnostic[]>(`/investigations/${invId}/diagnostics`, sessionId ? { session_id: sessionId } : undefined, { live: ["diagnostics."] });
   const rows = list.data ?? [];
   const timed = rows.filter((r) => r.duration_ms != null);
   const failures = rows.filter((r) => !["ok", "ws_open", "ws_closed"].includes(r.outcome)).length;

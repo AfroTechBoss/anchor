@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { CONSOLE_ROLES, useAuth } from "../lib/auth";
-import { useSelectedInvestigation } from "../lib/hooks";
+import { useLiveInvestigation, useSelectedInvestigation } from "../lib/hooks";
 import type { Role } from "../lib/types";
 import { Badge, Select } from "./ui";
 
@@ -54,13 +54,23 @@ export default function Layout() {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-[500] flex items-center justify-between gap-4 border-b border-slate-800 bg-slate-950/85 px-8 py-3 backdrop-blur">
           {canConsole ? <InvestigationPicker /> : <span className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500">Audit access</span>}
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-400" />
-            Session audited
-          </div>
+          <LiveIndicator enabled={canConsole} />
         </header>
         <main className="mx-auto w-full max-w-[1400px] flex-1 space-y-6 px-8 py-8"><Outlet /></main>
       </div>
+    </div>
+  );
+}
+
+/** Holds the selected case's live channel open on every page so data refreshes without reloading. */
+function LiveIndicator({ enabled }: { enabled: boolean }) {
+  const { selected } = useSelectedInvestigation();
+  const connected = useLiveInvestigation(enabled ? selected?.id ?? null : null);
+  const on = enabled && !!selected && connected;
+  return (
+    <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500" title={on ? "Receiving live updates" : "Live updates paused — data refreshes on focus"}>
+      <span className={`h-1.5 w-1.5 rounded-full ${on ? "pulse-dot bg-cyan-400" : "bg-slate-600"}`} />
+      {on ? "Live · session audited" : "Session audited"}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { fmt, useFetch } from "../../lib/hooks";
 import type { Overview as O } from "../../lib/types";
 
 export default function Overview() {
-  const { data, error } = useFetch<O>("/overview");
+  const { data, error } = useFetch<O>("/overview", undefined, { live: true, poll: 15_000 });
   const byType = Object.entries(
     (data?.recent_activity ?? []).reduce<Record<string, number>>((a, e) => {
       const k = e.event_type.split(".")[0]; a[k] = (a[k] ?? 0) + 1; return a;

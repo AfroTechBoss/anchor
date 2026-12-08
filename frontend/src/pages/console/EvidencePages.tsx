@@ -4,12 +4,11 @@ import { NeedsCase } from "../../components/Layout";
 import { Button, Card, ErrorBox, Select } from "../../components/ui";
 import { api, errorMessage } from "../../lib/api";
 import { useAuth, WRITE_ROLES } from "../../lib/auth";
-import { useFetch, useLiveInvestigation } from "../../lib/hooks";
+import { useFetch } from "../../lib/hooks";
 import type { Evidence } from "../../lib/types";
 
 function EvidenceView({ invId, types, title, upload }: { invId: string; types: Evidence["evidence_type"][]; title: string; upload?: boolean }) {
-  const list = useFetch<Evidence[]>(`/investigations/${invId}/evidence`, types.length === 1 ? { evidence_type: types[0] } : undefined);
-  useLiveInvestigation(invId, (t) => { if (t.startsWith("evidence.")) list.reload(); });
+  const list = useFetch<Evidence[]>(`/investigations/${invId}/evidence`, types.length === 1 ? { evidence_type: types[0] } : undefined, { live: ["evidence."] });
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
   const items = (list.data ?? []).filter((e) =>

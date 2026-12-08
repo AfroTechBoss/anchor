@@ -23,7 +23,7 @@ function GlobalAudit() {
   if (applied.event_type) params.event_type = applied.event_type;
   if (applied.since) params.since = new Date(applied.since).toISOString();
   if (applied.until) params.until = new Date(applied.until).toISOString();
-  const list = useFetch<AuditEvent[]>("/audit/events", params);
+  const list = useFetch<AuditEvent[]>("/audit/events", params, { live: true, poll: 15_000 });
   return (
     <Card title="All events" actions={<>
       <Input placeholder="event type prefix, e.g. evidence." value={f.event_type} onChange={(e) => setF({ ...f, event_type: e.target.value })} className="w-56" />
@@ -40,7 +40,7 @@ function GlobalAudit() {
 
 function CaseAudit() {
   const { selected } = useSelectedInvestigation();
-  const list = useFetch<AuditEvent[]>(selected ? `/investigations/${selected.id}/audit` : null);
+  const list = useFetch<AuditEvent[]>(selected ? `/investigations/${selected.id}/audit` : null, undefined, { live: true, poll: 15_000 });
   if (!selected) return <p className="text-slate-500">Select an investigation.</p>;
   return (
     <Card title={`Case audit — ${selected.reference}`} actions={<Button variant="ghost" onClick={() => exportCsv(list.data ?? [])}>Export CSV</Button>}>

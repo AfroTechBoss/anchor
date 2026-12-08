@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Circle, CircleMarker, MapContainer, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
 import { NeedsCase } from "../../components/Layout";
 import { Card, Empty, ErrorBox, Select, Table, Td } from "../../components/ui";
-import { fmt, useFetch, useLiveInvestigation } from "../../lib/hooks";
+import { fmt, useFetch } from "../../lib/hooks";
 import type { LocationObs, Session } from "../../lib/types";
 
 export default function Locations() {
@@ -23,9 +23,8 @@ function FitBounds({ pts }: { pts: LocationObs[] }) {
 
 function LocationsFor({ invId }: { invId: string }) {
   const [sessionId, setSessionId] = useState("");
-  const sessions = useFetch<Session[]>(`/investigations/${invId}/sessions`);
-  const locs = useFetch<LocationObs[]>(`/investigations/${invId}/locations`, sessionId ? { session_id: sessionId } : undefined);
-  useLiveInvestigation(invId, (t) => { if (t === "location.received") locs.reload(); });
+  const sessions = useFetch<Session[]>(`/investigations/${invId}/sessions`, undefined, { live: ["session.", "consent."] });
+  const locs = useFetch<LocationObs[]>(`/investigations/${invId}/locations`, sessionId ? { session_id: sessionId } : undefined, { live: ["location."] });
   const pts = useMemo(() => [...(locs.data ?? [])].sort((a, b) => a.captured_at.localeCompare(b.captured_at)), [locs.data]);
   const latest = pts[pts.length - 1];
   const refOf = (sid: string) => sessions.data?.find((s) => s.id === sid)?.participant_reference ?? sid.slice(0, 8);

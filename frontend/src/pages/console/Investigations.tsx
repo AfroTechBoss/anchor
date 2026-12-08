@@ -71,13 +71,13 @@ function CreateForm({ onCreated }: { onCreated: (i: Investigation) => void }) {
 function Detail({ inv, canWrite, onChange }: { inv: Investigation; canWrite: boolean; onChange: () => void }) {
   const [err, setErr] = useState<string | null>(null);
   const [note, setNote] = useState("");
-  const assignments = useFetch<Assignment[]>(`/investigations/${inv.id}/assignments`);
+  const assignments = useFetch<Assignment[]>(`/investigations/${inv.id}/assignments`, undefined, { live: ["investigation."] });
   const users = useFetch<User[]>(canWrite ? "/users" : null);
   const [pick, setPick] = useState("");
   const [editing, setEditing] = useState(false);
   const [basis, setBasis] = useState("");
   const editable = !["completed", "archived"].includes(inv.status);
-  useLiveInvestigation(inv.id, (t) => { if (t.startsWith("investigation.")) onChange(); });
+  useLiveInvestigation(inv.id);
 
   const run = async (fn: () => Promise<unknown>) => {
     try { await fn(); setErr(null); setNote(""); onChange(); assignments.reload(); } catch (x) { setErr(errorMessage(x)); }

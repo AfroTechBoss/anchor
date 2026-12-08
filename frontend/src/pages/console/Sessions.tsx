@@ -13,8 +13,8 @@ export default function Sessions() {
 function SessionsFor({ invId }: { invId: string }) {
   const { hasRole } = useAuth();
   const canWrite = hasRole(...WRITE_ROLES);
-  const list = useFetch<Session[]>(`/investigations/${invId}/sessions`);
-  const live = useLiveInvestigation(invId, () => list.reload());
+  const list = useFetch<Session[]>(`/investigations/${invId}/sessions`, undefined, { live: true, poll: 30_000 });
+  const live = useLiveInvestigation(invId);
   const [created, setCreated] = useState<SessionCreated | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -94,7 +94,8 @@ function CreateSession({ invId, onCreated }: { invId: string; onCreated: (s: Ses
 }
 
 function PortalLink({ s, onDismiss }: { s: SessionCreated; onDismiss: () => void }) {
-  const url = `${location.origin}${s.portal_path}#t=${encodeURIComponent(s.access_token)}`;
+  // portal_path already carries the token fragment; build from the path alone so it appears exactly once.
+  const url = `${location.origin}${s.portal_path.split("#")[0]}#t=${encodeURIComponent(s.access_token)}`;
   const [copied, setCopied] = useState(false);
   return (
     <Card title="Participant link — shown once" actions={<Button variant="ghost" onClick={onDismiss}>Done</Button>} className="border-amber-500/40">
